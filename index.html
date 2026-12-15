@@ -1,1 +1,141 @@
 
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+
+  <meta name="mobile-web-app-capable" content="yes">
+
+  <title>Among Us</title>
+
+  <!-- CSS ORIGINAL -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/gh/mamayaya1/game@f3a882424a8f28d07bdf456b251d889725c4c1e4/projects/among-us/style.css">
+
+  <style>
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      min-height: 100%;
+      background: #000;
+    }
+
+    body {
+      overflow: hidden;
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    #diagnostic {
+      position: fixed;
+      z-index: 999999;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      padding: 12px;
+      border-radius: 8px;
+      background: rgba(20, 20, 20, .96);
+      color: white;
+      font: 13px Arial, sans-serif;
+      display: none;
+      overflow-wrap: anywhere;
+    }
+
+    #diagnostic button {
+      margin-top: 10px;
+      padding: 8px 14px;
+      border: 0;
+      border-radius: 5px;
+      background: #e53935;
+      color: white;
+      cursor: pointer;
+    }
+  </style>
+</head>
+
+<body>
+
+  <div id="diagnostic">
+    <strong>Error al iniciar Among Us</strong>
+    <div id="diagnostic-text"></div>
+    <button onclick="location.reload()">Volver a intentar</button>
+  </div>
+
+  <script>
+    // Evitar desplazamientos con las teclas del juego.
+    window.addEventListener("keydown", function(event) {
+      const keys = [
+        "Space",
+        "ArrowUp",
+        "ArrowDown",
+        "ArrowLeft",
+        "ArrowRight"
+      ];
+
+      if (keys.includes(event.code)) {
+        event.preventDefault();
+      }
+    }, { passive: false });
+
+    // Mostrar errores reales en pantalla.
+    function showError(message) {
+      const box = document.getElementById("diagnostic");
+      const text = document.getElementById("diagnostic-text");
+
+      box.style.display = "block";
+      text.textContent = message;
+    }
+
+    window.addEventListener("error", function(event) {
+      console.error("Among Us:", event.message);
+
+      if (event.message) {
+        showError(event.message);
+      }
+    });
+
+    window.addEventListener("unhandledrejection", function(event) {
+      console.error("Among Us promise error:", event.reason);
+
+      const message = event.reason && event.reason.message
+        ? event.reason.message
+        : String(event.reason);
+
+      showError(message);
+    });
+
+    // Comprobar si JavaScript está disponible.
+    console.log("Among Us: iniciando...");
+  </script>
+
+  <noscript>
+    <div style="color:white;background:black;padding:30px">
+      Este juego necesita JavaScript activado.
+    </div>
+  </noscript>
+
+  <!-- COMPROBACIÓN ORIGINAL -->
+  <script
+    src="https://cdn.jsdelivr.net/gh/mamayaya1/game@f3a882424a8f28d07bdf456b251d889725c4c1e4/projects/among-us/scripts/supportcheck.js">
+  </script>
+
+  <!-- CLIENTE ORIGINAL -->
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/gh/mamayaya1/game@f3a882424a8f28d07bdf456b251d889725c4c1e4/projects/among-us/scripts/offlineclient.js">
+  </script>
+
+  <!-- INICIALIZADOR ORIGINAL -->
+  <script
+    type="module"
+    src="https://cdn.jsdelivr.net/gh/gahaden/ags@4f1a2b8755bcbf67ba043a7eca6c2e05d0b5bfe5/main.js">
+  </script>
+
+</body>
+</html>
+
